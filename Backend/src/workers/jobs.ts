@@ -56,14 +56,11 @@ export class ProcessJobs {
             userId: job.userId,
         }
 
-        logger.info(`Sending email verification for job ${job.id} to ${job.recipientEmail}`);
+        logger.info(`Sending email verification for job ${job.id}`);
 
         const updatedJob = await incrementJobAttempts(job);
 
         const emailResponse = await emailService.sendEmailVerification(emailParams, job.id);
-
-        console.log(`Email service responded with ${JSON.stringify(emailResponse, null, 2)}`);
-
 
         if (emailResponse.error) {
             if (isRetryableError(emailResponse.error)) {
@@ -96,4 +93,3 @@ export class ProcessJobs {
 const processJobs = new ProcessJobs();
 
 export default processJobs;
-

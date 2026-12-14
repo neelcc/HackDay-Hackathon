@@ -1,5 +1,4 @@
 import { EmailVerificationParams } from "../types/index.js";
-import { env } from "../config/env.js";
 import { prisma } from "../config/database.js";
 import { EventAction } from "../generated/prisma/browser.js";
 import { randomUUID } from "node:crypto";

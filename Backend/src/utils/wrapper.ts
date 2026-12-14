@@ -4,10 +4,10 @@ import { ParsedQs } from "qs";
 
 export const asyncWrapper = <
   P = ParamsDictionary,
-  ResBody = any,
-  ReqBody = any,
+  ResBody = unknown,
+  ReqBody = unknown,
   ReqQuery = ParsedQs,
-  Locals extends Record<string, any> = Record<string, any>,
+  Locals extends Record<string, unknown> = Record<string, unknown>,
 >(
   requestHandler: RequestHandler<P, ResBody, ReqBody, ReqQuery, Locals>,
 ): RequestHandler<P, ResBody, ReqBody, ReqQuery, Locals> => {

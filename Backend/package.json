@@ -12,10 +12,12 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
+    "db:check": "tsx scripts/check-supabase.ts",
     "db:studio": "prisma studio",
     "start:worker": "tsx watch src/workers/start-relay.ts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "lint": "npm --prefix ../Frontend run lint:backend"
   },
   "keywords": [],
   "author": "",
@@ -46,6 +48,8 @@
     "prisma": "^7.10.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "@electric-sql/pglite": "0.4.3",
+    "@electric-sql/pglite-socket": "0.1.3"
   }
 }

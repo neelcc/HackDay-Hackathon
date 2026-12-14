@@ -76,3 +76,28 @@ export type EmailEvent = Prisma.EmailEventModel
  * 
  */
 export type DriveConnection = Prisma.DriveConnectionModel
+/**
+ * Model Transaction
+ * 
+ */
+export type Transaction = Prisma.TransactionModel
+/**
+ * Model Tag
+ * 
+ */
+export type Tag = Prisma.TagModel
+/**
+ * Model TransactionTag
+ * 
+ */
+export type TransactionTag = Prisma.TransactionTagModel
+/**
+ * Model Budget
+ * 
+ */
+export type Budget = Prisma.BudgetModel
+/**
+ * Model Trip
+ * 
+ */
+export type Trip = Prisma.TripModel

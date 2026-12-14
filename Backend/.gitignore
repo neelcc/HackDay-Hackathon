@@ -1,4 +1,5 @@
 # Logs
+/prod-ca-2021.crt
 logs
 *.log
 npm-debug.log*

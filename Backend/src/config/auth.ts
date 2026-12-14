@@ -24,8 +24,8 @@ export const auth = betterAuth({
   emailVerification: {
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
-    sendVerificationEmail: async ({ user, url, token }, request) => {
-      void authService.sendVerificationEmail({
+    sendVerificationEmail: async ({ user, url }) => {
+      await authService.sendVerificationEmail({
         to: user.email,
         subject: "Verify your email address",
         url: url,

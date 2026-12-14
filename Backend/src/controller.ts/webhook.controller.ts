@@ -21,8 +21,6 @@ export class WebhookController {
             });
         }
 
-        console.log(`Received webhook with ID: ${webhookId}, Timestamp: ${timestamp}, Signature: ${signature}`);
-
         let event: WebhookEventPayload;
 
         try {
@@ -36,7 +34,6 @@ export class WebhookController {
                 },
                 webhookSecret: env.RESEND_WEBHOOK_SECRET,
             });
-            console.log("Webhook verified successfully:", event);
         } catch {
             logger.warn("Invalid Resend webhook signature");
             
@@ -46,11 +43,7 @@ export class WebhookController {
         }
 
         try {
-            console.log("Received webhook event:", event);
-            console.log("Processing webhook event with ID:", webhookId);
             await emailEventService.processEmailEvent(webhookId, event);
-            console.log("Webhook event processed successfully with ID:", webhookId);
-
 
             return res.status(200).json({
                 received: true,
