@@ -25,7 +25,7 @@ export const client = new QueryClient({
   },
 });
 const owner = () => client.getQueryData<{ user: User }>(["me"])?.user.id;
-const base = (import.meta.env.VITE_API_URL ?? "http://localhost:3000") + "/api";
+const base = (import.meta.env.VITE_API_URL ?? "https://hackday-hackathon.onrender.com") + "/api";
 export async function request<T>(
   path: string,
   method = "GET",
