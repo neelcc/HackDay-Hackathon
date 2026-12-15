@@ -1,13 +1,12 @@
 import { logger } from "../utils/logger.js";
-import { sleep } from "../utils/sleep.js";
+import { setTimeout as sleep } from "node:timers/promises";
 import { claimJobs, processJob } from "./queue.js";
 
 
-export async function startWorker() {
+export async function startWorker(signal?: AbortSignal) {
   logger.info("Worker started");
-  while (true) {
+  while (!signal?.aborted) {
     try {
-      logger.info("Worker iteration started");
       const jobs = await claimJobs();
 
       const results = await Promise.allSettled(
@@ -26,6 +25,10 @@ export async function startWorker() {
       logger.error("Worker iteration failed", error);
     }
 
-    await sleep(10000);
+    try {
+      await sleep(10000, undefined, { signal });
+    } catch (error) {
+      if (!signal?.aborted) throw error;
+    }
   }
 }

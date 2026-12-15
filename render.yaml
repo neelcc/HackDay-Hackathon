@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: pocket-paws-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: Backend
+    buildCommand: npm ci --include=dev && npm run build && npm run db:check
+    startCommand: npm run db:deploy && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.18.0"
+      - key: NODE_ENV
+        value: production
+      - key: RUN_EMAIL_WORKER
+        value: "true"
+      - key: EMAIL_MAX_ATTEMPTS
+        value: "4"
+      - key: BASE_DELAY_MS
+        value: "1000"
+      - key: MAX_DELAY_MS
+        value: "60000"
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: BETTER_AUTH_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false
+      - key: RESEND_EMAIL_VERIFICATION_TEMPLATE_ID
+        sync: false
+      - key: RESEND_WEBHOOK_SECRET
+        sync: false
+      - key: GOOGLE_DRIVE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_DRIVE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_DRIVE_REDIRECT_URI
+        sync: false

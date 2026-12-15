@@ -7,6 +7,7 @@ const envSchema = z.object({
     .default("development"),
 
   PORT: z.coerce.number().int().positive().default(3000),
+  RUN_EMAIL_WORKER: z.enum(["true", "false"]).default("false"),
 
   CORS_ORIGIN: z.string(),
 
